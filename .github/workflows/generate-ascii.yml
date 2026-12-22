@@ -1,4 +1,4 @@
-name: Generate ADCII Artwork
+name: Generate ASCII Artwork
 
 on: push
 
@@ -9,17 +9,5 @@ jobs:
             - name: Checkout Repo
               uses: actions/checkout@v7
               
-            - name: Install Cowsay Program
-              run: sudo apt-get install cowsay -y
-
-            - name: Execute Cowsay CMD
-              run: cowsay -f dragon "Run for cover, I'm Dragon .." >> dragon.txt
-
-            - name: Test File Exist
-              run: grep -i "dragon" dragon.txt
-
-            - name: Read File 
-              run: cat dragon.txt
-
-            - name: List repos files 
-              run: ls -ltra 
+            - name: Executing Shell Script
+              run: ../../scripts/ascii_job.sh
