@@ -8,6 +8,9 @@ jobs:
         steps:
             - name: Checkout Repo
               uses: actions/checkout@v7
+
+            - name: Check permissions
+              run: ls -la
               
             - name: Executing Shell Script
               run: | 
