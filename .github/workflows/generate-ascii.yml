@@ -10,4 +10,4 @@ jobs:
               uses: actions/checkout@v7
               
             - name: Executing Shell Script
-              run: ../../scripts/ascii_job.sh
+              run: ./scripts/ascii-script.sh
