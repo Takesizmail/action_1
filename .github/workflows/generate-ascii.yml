@@ -10,7 +10,7 @@ jobs:
               uses: actions/checkout@v7
 
             - name: Check permissions
-              run: ls -la
+              run: ls -la ./scripts
               
             - name: Executing Shell Script
               run: | 
