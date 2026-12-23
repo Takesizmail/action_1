@@ -12,18 +12,18 @@ jobs:
             - name: Execute Cowsay CMD
               run: cowsay -f dragon "Run for cover, I am a DRAGON....RAWR" >> dragon.txt
 
-            # - name: Upload Dragon File
-            #   uses: actions/upload-artifact@v4
-            #   with:
-            #       name: dragon-text-file
-            #       path: dragon.txt
+            - name: Upload Dragon File
+              uses: actions/upload-artifact@v7
+              with:
+                  name: dragon-text-file
+                  path: dragon.txt
 
     test_job_2:
         needs: build_job_1
         runs-on: ubuntu-latest
         steps:
             - name: Download Dragon File
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v8
               with:
                   name: dragon-text-file
 
@@ -35,10 +35,9 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Download Dragon File
-              uses: actions/download-artifact@v4
+              uses: actions/download-artifact@v8
               with:
                   name: dragon-text-file
-
             - name: Read File
               run: cat dragon.txt
 
