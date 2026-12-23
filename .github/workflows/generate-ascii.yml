@@ -2,17 +2,45 @@ name: Generate ASCII Artwork
 
 on: push
 
-jobs: 
-    ascii_job:
+jobs:
+    build_job_1:
         runs-on: ubuntu-latest
         steps:
-            - name: Checkout Repo
-              uses: actions/checkout@v7
+            - name: Install Cowsay Program
+              run: sudo apt-get install cowsay -y
 
-            - name: Check permissions
-              run: ls -la ./scripts
-              
-            - name: Executing Shell Script
-              run: | 
-                    chmod +x ./scripts/ascii-script.sh
-                    ./scripts/ascii-script.sh
+            - name: Execute Cowsay CMD
+              run: cowsay -f dragon "Run for cover, I am a DRAGON....RAWR" >> dragon.txt
+
+            # - name: Upload Dragon File
+            #   uses: actions/upload-artifact@v4
+            #   with:
+            #       name: dragon-text-file
+            #       path: dragon.txt
+
+    test_job_2:
+    
+        runs-on: ubuntu-latest
+        steps:
+            - name: Download Dragon File
+              uses: actions/download-artifact@v4
+              with:
+                  name: dragon-text-file
+
+            - name: Test File Exists
+              run: grep -i "dragon" dragon.txt
+
+    deploy_job_3:
+        # needs: test_job_2
+        runs-on: ubuntu-latest
+        steps:
+            - name: Download Dragon File
+              uses: actions/download-artifact@v4
+              with:
+                  name: dragon-text-file
+
+            - name: Read File
+              run: cat dragon.txt
+
+            - name: Deploy
+              run: echo "Deploying ..."
